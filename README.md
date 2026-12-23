@@ -1,34 +1,68 @@
 # OCP RSS Plugin
+<!-- agent-hint
+covers: what the plugin does, how to install it, the rss// URI and one Python example
+source: ovos_ocp_rss_plugin/__init__.py, pyproject.toml
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-This plugin lets [OCP](https://github.com/OpenVoiceOS/ovos-media) play RSS feeds. It reads a feed URL, finds the first entry with an audio link, and returns that link as a playable stream.
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) plugin lets the media player play a podcast or a news feed. It is an OCP stream extractor. It reads an RSS feed and gives the player the audio link of the first entry.
 
 ## Install
 
 ```bash
-pip install ovos-ocp-rss-plugin
+uv pip install ovos-ocp-rss-plugin
 ```
 
-## Usage
+Run this command in the environment that runs OpenVoiceOS. Then restart OpenVoiceOS. The plugin needs network access to the feed.
 
-OCP loads this plugin through the `opm.ocp.extractor` entry point and calls it when a stream URI starts with the `rss` prefix. You can also call the extractor directly:
+Stable releases up to 0.1.2 require `ovos-plugin-manager` below 3.0.0. If your system has `ovos-plugin-manager` 3, you need a prerelease of this plugin:
+
+```bash
+uv pip install --prerelease=allow ovos-ocp-rss-plugin
+```
+
+## Configuration
+
+The plugin has no settings. You add nothing to `mycroft.conf`. `ovos-plugin-manager` loads each installed stream extractor.
+
+## Play a feed
+
+Put `rss//` before the address of the feed:
+
+```text
+rss//https://www.pbs.org/newshour/feeds/rss/podcasts/show
+```
+
+A skill or a media provider returns this URI, and the player resolves it at playback. The plugin reads only the first entry of the feed. If that entry has no audio link, the plugin returns no stream.
+
+## Example
 
 ```python
 from ovos_ocp_rss_plugin import OCPRSSFeedExtractor
 
-stream = OCPRSSFeedExtractor.get_rss_first_stream(
-    "rss//https://www.pbs.org/newshour/feeds/rss/podcasts/show"
-)
-# stream = {"duration": ..., "title": ..., "timestamp": ..., "uri": "..."}
+extractor = OCPRSSFeedExtractor()
+stream = extractor.extract_stream("rss//https://www.pbs.org/newshour/feeds/rss/podcasts/show")
+print(stream.get("uri"))
 ```
 
-`get_rss_first_stream` returns a dictionary with `duration`, `title`, `timestamp`, and `uri` for the first entry that has an audio link. It returns an empty dictionary if the feed has no such entry or cannot be read.
+The result is a dictionary with the keys `uri`, `title`, `timestamp` and `duration`. It is empty when the plugin finds no audio.
+
+## Documentation
+
+| Page | What you get there |
+|---|---|
+| [How a feed resolves](docs/feeds.md) | what the plugin selects, the result keys and the failures |
+| [Use from Python](docs/python.md) | the class, the entry point and the plugin loader |
+| [OCP plugins in the OVOS technical manual](https://openvoiceos.github.io/beta-technical-manual/ocp-plugins/) | the other stream extractors and their place in the player |
 
 ## Related projects
 
-- [OpenVoiceOS/ovos-media](https://github.com/OpenVoiceOS/ovos-media), the OCP media player that loads this extractor
-- [OpenVoiceOS/ovos-ocp-audio-plugin](https://github.com/OpenVoiceOS/ovos-ocp-audio-plugin), the voice media player that OCP stream extractors plug into
-- [OpenVoiceOS/ovos-ocp-news-plugin](https://github.com/OpenVoiceOS/ovos-ocp-news-plugin), a sibling OCP stream extractor for news providers
+- [ovos-media](https://github.com/OpenVoiceOS/ovos-media), a media player that loads this extractor
+- [ovos-ocp-audio-plugin](https://github.com/OpenVoiceOS/ovos-ocp-audio-plugin), a media player that loads OCP stream extractors
+- [ovos-ocp-news-plugin](https://github.com/OpenVoiceOS/ovos-ocp-news-plugin), a stream extractor for news providers
 
 ## License
 
-Apache-2.0
+[Apache-2.0](LICENSE)
