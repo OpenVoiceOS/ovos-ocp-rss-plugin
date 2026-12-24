@@ -45,6 +45,6 @@ It compares the tables and the Python blocks of the docs with the source. No wor
 - The entry point group is `opm.ocp.extractor`. A test fails if `pyproject.toml` contains `"ovos.ocp.extractor"`.
 - `supported_seis` is `["rss"]`. A test asserts this value.
 - `extract_stream` must not raise on a bad input. A test asserts that `rss//` gives `{}`.
-- `.github/workflows/opm-check.yml` requires that the plugin manager finds, imports and validates `ovos-ocp-rss-plugin`.
+- `.github/workflows/opm-check.yml` requires that the wheel builds and installs. It reports whether the plugin manager finds a stream extractor and whether the class imports. These two results do not fail the job. The check does not test the base class.
 - Do not edit `version.py` or `CHANGELOG.md` by hand. The release workflows write them.
 - A pull request goes to `dev`. `.github/workflows/conventional-label.yml` labels it from its conventional commit title.
