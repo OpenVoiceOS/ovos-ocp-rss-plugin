@@ -38,21 +38,26 @@ print(stream["uri"])
 
 `load_stream_extractors` makes the loader one time in each process. After you install a plugin, restart the process. When the plugin finds no audio, `stream["uri"]` is the URI that you gave.
 
-## Return a feed from a skill or a media provider
+## Return a feed from a media provider or a skill
 
-A skill can return a `PluginStream` in place of a URI:
+A media provider can set the URI of a release to `rss//<feed URL>`. The player resolves it at playback. Media providers replace OCP search skills. An OCP search skill can return a `PluginStream` in place of a URI:
 
 ```python
-from ovos_utils.ocp import PluginStream
+from ovos_utils.ocp import MediaType, PlaybackType, PluginStream
 
 entry = PluginStream(
     extractor_id="rss",
     stream="https://www.pbs.org/newshour/feeds/rss/podcasts/show",
     title="PBS NewsHour",
+    media_type=MediaType.NEWS,
+    playback=PlaybackType.AUDIO,
+    match_confidence=80,
 )
 ```
 
-A media provider can set the URI of a release to `rss//<feed URL>`. The player resolves it at playback.
+Set `playback`. `ovos-media` does not resolve an entry with an undefined playback type.
+
+Set `match_confidence`, from 0 to 100. When the user names no skill, the OCP pipeline drops a result below 50 by default.
 
 ## The class
 
@@ -72,6 +77,8 @@ The constructor is `OCPRSSFeedExtractor(ocp_settings=None)`. It keeps `ocp_setti
 | Group | Name | Object |
 |---|---|---|
 | `opm.ocp.extractor` | `ovos-ocp-rss-plugin` | `ovos_ocp_rss_plugin:OCPRSSFeedExtractor` |
+
+The stable release 0.1.2 uses the deprecated group `ovos.ocp.extractor` with the same name and object. `ovos-plugin-manager` loads both groups.
 
 ---
 [← Prev](feeds.md) · [Home](index.md)

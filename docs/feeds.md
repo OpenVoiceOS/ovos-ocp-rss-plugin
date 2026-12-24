@@ -50,6 +50,7 @@ The plugin returns an empty dictionary in these cases:
 - it cannot read the feed
 - the feed has no entry
 - the first entry has no audio link
+- a link of the first entry has no media type and comes before the audio link
 
 The plugin writes no log line. The plugin loader then returns the URI with the `rss//` prefix, unchanged. `ovos-media` refuses this URI, and its log shows `invalid stream`.
 

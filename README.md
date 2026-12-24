@@ -17,7 +17,7 @@ uv pip install ovos-ocp-rss-plugin
 
 Run this command in the environment that runs OpenVoiceOS. Then restart OpenVoiceOS. The plugin needs network access to the feed.
 
-Stable releases up to 0.1.2 require `ovos-plugin-manager` below 3.0.0. If your system has `ovos-plugin-manager` 3, you need a prerelease of this plugin:
+The stable release 0.1.2 requires `ovos-plugin-manager` below 3.0.0. If your system has `ovos-plugin-manager` 3, you need version 0.1.4a1 or later of this plugin. Use this command in place of the first one:
 
 ```bash
 uv pip install --prerelease=allow ovos-ocp-rss-plugin
@@ -35,7 +35,7 @@ Put `rss//` before the address of the feed:
 rss//https://www.pbs.org/newshour/feeds/rss/podcasts/show
 ```
 
-A skill or a media provider returns this URI, and the player resolves it at playback. The plugin reads only the first entry of the feed. If that entry has no audio link, the plugin returns no stream.
+A media provider or a skill returns this URI, and the player resolves it at playback. The plugin reads only the first entry of the feed. If that entry has no audio link, the plugin returns no stream.
 
 ## Example
 
